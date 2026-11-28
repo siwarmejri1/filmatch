@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+match /databases/{db}/documents {
+//vrai ki yabda l user connecté 
+function isActive() {
+return
+get(/databases/$(db)/documents/users/$(request.auth.uid)).data.active ==
+true;
+}
+//vrai ken l user ly connecté admin 
+function isAdmin() {
+return
+get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role ==
+'admin';
+}
+// profiles mtaa l  users 
+match /users/{uid} {
+//ay user connecté ynajem yraa les profiles  (hashtna byha fel matching mtaa l users)
+allow read: if request.auth != null;
+//l user yassna3 profile mtaaou ki ykoun connecté w role mteeou user w active mtaaou true
+allow create: if request.auth.uid == uid
+&& request.resource.data.role == 'user'
+&& request.resource.data.active == true;
+//l admin ynajem ybadl role w statut mtaa l user ( ydesactivi l compte mteeou)
+allow update: if isAdmin()
+|| (request.auth.uid == uid
+&& request.resource.data.role == resource.data.role
+&& request.resource.data.active == resource.data.active);
+}
+// l user actif ynajem yshouf lmovies w l admin ynajem ybadl fihom
+match /movies/{id} {
+allow read: if request.auth != null && isActive();
+allow write: if request.auth != null && isAdmin();
+}
+}
+}
