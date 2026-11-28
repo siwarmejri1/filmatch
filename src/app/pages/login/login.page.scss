@@ -1,0 +1,30 @@
+.brand {
+  text-align: center;
+  padding: 40px 16px 8px;
+
+  .logo {
+    font-size: 56px;
+    color: var(--ion-color-primary);
+  }
+
+  h1 {
+    margin: 4px 0 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--ion-color-primary);
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--ion-color-medium);
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 20px 0;
+  font-size: 14px;
+}
