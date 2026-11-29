@@ -1,13 +1,89 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>admin</ion-title>
-  </ion-toolbar>
+<ion-header>
+<!-- Onglets Films / Utilisateurs -->
+<ion-toolbar>
+<ion-segment [value]='tab' (ionChange)='onTab($event)'>
+<ion-segment-button value='films'><ion-label>Films</ion-label></ion-segment-button>
+<ion-segment-button value='users'><ion-label>Utilisateurs</ion-label></ion-segment-button>
+</ion-segment>
+</ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]='true'>
+<!-- ===== Onglet mtaa l aflem ===== -->
+  @if (tab === 'films') {
+    <!-- l espace mtaa recherche -->
+    <ion-searchbar
+      placeholder='Rechercher un film (TMDB)'
+      enterkeyhint='search'
+      autocomplete='off'
+      [debounce]='400'
+      (ionInput)='onQuery($event)'
+      (ionClear)='clear()'
+      (keyup.enter)='search()'
+      (keyup.space)='search()'></ion-searchbar>
+
+    <!-- message  -->
+    @if (message) {
+      <ion-text [color]='messageType'>
+        <p class='message'><ion-icon [name]='messageIcon'></ion-icon> {{ message }}</p>
+      </ion-text>
+    }
+
+    <!-- resultats mtaa recherche TMDB-->
+    @if (results.length) {
+      <ion-list [inset]='true'>
+        @for (m of results; track m.id) {
+          <ion-item>
+            <ion-thumbnail slot='start'>
+              @if (m.poster_path) { <img [src]='img + m.poster_path' [alt]='m.title' /> }
+            </ion-thumbnail>
+            <ion-label class='ion-text-wrap'>
+              <h3>{{ m.title }} <small>({{ (m.release_date || '').slice(0, 4) }})</small></h3>
+              <p class='overview'>{{ m.overview }}</p>
+            </ion-label>
+            <ion-button slot='end' size='small' fill='outline' shape='round'
+              [color]='inBase(m.id) ? "medium" : "primary"' (click)='add(m)'>
+              {{ inBase(m.id) ? 'Ajouté' : 'Ajouter' }}
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+    }
+
+    <!-- laflem ly déjà fel base -->
+    <ion-list [inset]='true'>
+      <ion-list-header><ion-label>Films dans la base ({{ movies.length }})</ion-label></ion-list-header>
+      @for (m of movies; track m.id) {
+        <ion-item>
+          <ion-label>{{ m.title }} <small>({{ m.year }})</small></ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+<!-- ===== Onglet mtaa l users  ===== -->
+ @if (tab === 'users') {
+    <ion-list [inset]='true'>
+      @for (u of users$ | async; track u.uid) {
+        <ion-item>
+          <ion-avatar slot='start'><img [src]='u.photo' [alt]='u.prenom' /></ion-avatar>
+          <ion-label class='ion-text-wrap'>
+            <h3>{{ u.prenom }} {{ u.nom }}</h3>
+            <p>{{ u.email }}</p>
+            <p>{{ u.age }} ans · {{ u.role }}</p>
+            <!-- Statut mtaa  l users -->
+            @if (u.active) {
+              <ion-badge class='status' color='success'>Actif</ion-badge>
+            } @else {
+              <ion-badge class='status' color='danger'>Désactivé</ion-badge>
+            }
+          </ion-label>
+          <!-- toggle mtaa l users  -->
+          <ion-toggle slot='end' color='success' [checked]='u.active' [disabled]='isAdmin(u)' (ionChange)='toggle(u, $event)' aria-label='Compte actif'></ion-toggle>
+        </ion-item>
+      }
+    </ion-list>
+  }
 </ion-content>
+<ion-footer>
+  <app-tab-bar></app-tab-bar>
+</ion-footer>
