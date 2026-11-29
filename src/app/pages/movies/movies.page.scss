@@ -1,0 +1,11 @@
+// ligne mte3 chips : défilement horizontal
+.genres {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 8px 0;
+
+  ion-chip {
+    flex: 0 0 auto;
+  }
+}
