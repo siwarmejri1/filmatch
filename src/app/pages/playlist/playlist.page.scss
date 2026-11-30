@@ -1,0 +1,95 @@
+
+.playlist-container {
+  padding: 16px;
+}
+
+.playlist-heading {
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin-top: 6px;
+    font-size: 14px;
+  }
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.movie-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ion-card-background, var(--ion-item-background));
+}
+
+.poster-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.favorite-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --background: rgba(0, 0, 0, 0.45);
+  --border-radius: 50%;
+
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+
+  ion-icon {
+    font-size: 32px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.movie-info {
+  padding: 10px;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    margin: 4px 0;
+  }
+
+   .genres {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
