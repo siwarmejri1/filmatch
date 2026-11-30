@@ -92,4 +92,24 @@
     margin: 0;
   }
 }
+.empty-playlist {
+  text-align: center;
+  padding: 70px 25px;
+
+  ion-icon {
+    font-size: 65px;
+    color: var(--ion-color-medium);
+  }
+
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
 

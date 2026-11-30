@@ -40,8 +40,11 @@
     </div>
   }
 
-  @if (filtered.length === 0) {
-    <ion-text color='warning'><p class='ion-padding'>Aucun film.</p></ion-text>
+   @if (filtered.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="film-outline"></ion-icon>
+      <h3>Aucun film trouvé</h3>
+    </div>
   }
 </ion-content>
 

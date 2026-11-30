@@ -3,7 +3,7 @@ import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IonContent, IonHeader, IonToolbar, IonTitle, IonFooter,
-  IonButton, IonIcon, IonText
+  IonButton, IonIcon
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { heartCircle, filmOutline } from 'ionicons/icons';
@@ -21,7 +21,7 @@ import { Movie } from '../../models';
   imports: [
     TabBarComponent,
     IonContent, IonHeader, IonToolbar, IonTitle, IonFooter,
-    IonButton, IonIcon,IonText
+    IonButton, IonIcon
   ]
 })
 export class PlaylistPage implements OnInit {

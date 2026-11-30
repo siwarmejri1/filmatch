@@ -16,39 +16,41 @@
     </div>
 
     @if (playlist.length > 0) {
-      <div class="movie-grid">
-        @for (m of playlist; track m.id) {
-          <div class="movie-card">
+    <div class="movie-grid">
+      @for (m of playlist; track m.id) {
+      <div class="movie-card">
 
-            <div class="poster-container">
-              @if (m.poster) {
-                <img [src]="img + m.poster" [alt]="m.title" />
-              }
+        <div class="poster-container">
+          @if (m.poster) {
+          <img [src]="img + m.poster" [alt]="m.title" />
+          }
 
-              <ion-button
-                class="favorite-btn"
-                fill="clear"
-                (click)="remove(m)"
-                aria-label="Retirer de la playlist">
+          <ion-button class="favorite-btn" fill="clear" (click)="remove(m)" aria-label="Retirer de la playlist">
 
-                <ion-icon name="heart-circle"></ion-icon>
+            <ion-icon name="heart-circle"></ion-icon>
 
-              </ion-button>
-            </div>
+          </ion-button>
+        </div>
 
-            <div class="movie-info">
-              <h3>{{ m.title }}</h3>
-              <p class="year">{{ m.year }}</p>
-              <p class="genres">{{ m.genres.join(' • ') }}</p>
-            </div>
+        <div class="movie-info">
+          <h3>{{ m.title }}</h3>
+          <p class="year">{{ m.year }}</p>
+          <p class="genres">{{ m.genres.join(' • ') }}</p>
+        </div>
 
-          </div>
-        }
       </div>
+      }
+    </div>
     } @else {
-      <ion-text color="warning">
-        <p class="ion-padding">Votre playlist est vide</p>
-      </ion-text>
+    <div class="empty-playlist">
+      <ion-icon name="film-outline"></ion-icon>
+      <h3>Votre playlist est vide</h3>
+      <p>
+        Découvrez des films dans le catalogue
+        et ajoutez-les à votre playlist.
+      </p>
+    </div>
+
     }
 
   </div>
