@@ -2,8 +2,9 @@ import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IonContent, IonHeader, IonToolbar, IonTitle, IonFooter, IonSearchbar,
-  IonList, IonItem, IonThumbnail, IonLabel, IonButton, IonText, IonChip
+  IonList, IonItem, IonThumbnail, IonLabel, IonButton,  IonChip, IonIcon
 } from '@ionic/angular';
+
 import { TabBarComponent } from '../../components/navbar.component';
 import { AuthService } from '../../services/auth.service';
 import { MovieService } from '../../services/movie.service';
@@ -16,7 +17,7 @@ import { Movie } from '../../models';
   styleUrls: ['./movies.page.scss'],
   imports: [
     TabBarComponent, IonContent, IonHeader, IonToolbar, IonTitle, IonFooter, IonSearchbar,
-    IonList, IonItem, IonThumbnail, IonLabel, IonButton, IonText, IonChip
+    IonList, IonItem, IonThumbnail, IonLabel, IonButton, IonChip, IonIcon
   ]
 })
 export class MoviesPage implements OnInit {
