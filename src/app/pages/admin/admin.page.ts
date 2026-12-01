@@ -11,11 +11,6 @@ import { filmOutline, peopleOutline, checkmarkCircleOutline, alertCircleOutline 
 import { TabBarComponent } from '../../components/navbar.component';
 import { AdminService } from '../../services/admin.service';
 import { Movie, UserProfile } from '../../models';
-/**
-* Page d'administration (protégée par authGuard et adminGuard).
-* Deux onglets : « Films » (recherche TMDB et ajout) et « Utilisateurs »
-(activation).
-*/
 // l page mtaa l administration 
 @Component({
 selector: 'app-admin',
