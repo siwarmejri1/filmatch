@@ -1,13 +1,62 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>playlist</ion-title>
+    <ion-title>Playlist</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">playlist</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="playlist-container">
+
+    <div class="playlist-heading">
+      <div>
+        <h2>Ma playlist</h2>
+        <p>{{ playlist.length }} films enregistrés</p>
+      </div>
+    </div>
+
+    @if (playlist.length > 0) {
+    <div class="movie-grid">
+      @for (m of playlist; track m.id) {
+      <div class="movie-card">
+
+        <div class="poster-container">
+          @if (m.poster) {
+          <img [src]="img + m.poster" [alt]="m.title" />
+          }
+
+          <ion-button class="favorite-btn" fill="clear" (click)="remove(m)" aria-label="Retirer de la playlist">
+
+            <ion-icon name="heart-circle"></ion-icon>
+
+          </ion-button>
+        </div>
+
+        <div class="movie-info">
+          <h3>{{ m.title }}</h3>
+          <p class="year">{{ m.year }}</p>
+          <p class="genres">{{ m.genres.join(' • ') }}</p>
+        </div>
+
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="empty-playlist">
+      <ion-icon name="film-outline"></ion-icon>
+      <h3>Votre playlist est vide</h3>
+      <p>
+        Découvrez des films dans le catalogue
+        et ajoutez-les à votre playlist.
+      </p>
+    </div>
+
+    }
+
+  </div>
+
 </ion-content>
+
+<ion-footer>
+  <app-tab-bar></app-tab-bar>
+</ion-footer>

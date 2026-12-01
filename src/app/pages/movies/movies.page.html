@@ -1,13 +1,54 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]='true'>
   <ion-toolbar>
-    <ion-title>movies</ion-title>
+    <ion-title>Films</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">movies</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]='true'>
+  <!-- les chips mtaa les genres : "Tous" + un chip lkol genre -->
+  <div class='genres'>
+    <ion-chip [outline]="genre !== ''" (click)="setGenre('')">Tous</ion-chip>
+    @for (g of genres; track g) {
+      <ion-chip [outline]="genre !== g" (click)="setGenre(g)">{{ g }}</ion-chip>
+    }
+  </div>
+
+  <ion-searchbar placeholder='Titre, genre ou acteur' (ionInput)='onQuery($event)'></ion-searchbar>
+
+  <ion-list>
+    @for (m of shown; track m.id) {
+      <ion-item>
+        <ion-thumbnail slot='start'>
+          @if (m.poster) { <img [src]='img + m.poster' [alt]='m.title' /> }
+        </ion-thumbnail>
+        <ion-label class='ion-text-wrap'>
+          <h3>{{ m.title }} <small>({{ m.year }})</small></h3>
+          <p>{{ m.genres.join(', ') }}</p>
+          <p>{{ m.actors.join(', ') }}</p>
+        </ion-label>
+        <ion-button slot='end' size='small' [fill]='isFav(m.id) ? "solid" : "outline"' (click)='toggleFav(m)'>
+          {{ isFav(m.id) ? 'Favori' : 'Ajouter' }}
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+
+  <!-- bouton "Voir plus" : yetaffichi ken ki 3ana akther films -->
+  @if (hasMore) {
+    <div class='ion-text-center ion-padding'>
+      <ion-button fill='outline' (click)='showMore()'>Voir plus ({{ filtered.length - visible }} restants)</ion-button>
+    </div>
+  }
+
+   @if (filtered.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="film-outline"></ion-icon>
+      <h3>Aucun film trouvé</h3>
+    </div>
+  }
 </ion-content>
+
+<!-- l barre d'onglets mtaa l navbar -->
+<ion-footer>
+  <app-tab-bar></app-tab-bar>
+</ion-footer>
