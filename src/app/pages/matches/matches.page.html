@@ -1,13 +1,93 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>matches</ion-title>
+    <ion-title>Matchs</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">matches</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="page-container">
+
+    <div class="page-heading">
+ <h2>Mes matchs</h2>
+      <p>
+        Découvrez les personnes qui partagent vos goûts
+        et votre passion pour le cinéma.
+      </p>
+    </div>
+
+    @if (shown$ | async; as shown) {
+
+    @if (shown.length > 0) {
+
+    <!-- nb mte3 matchs total -->
+    <div class="results-info">
+      <span>{{ shown.length }} matchs trouvés</span>
+    </div>
+
+    <!-- card la3bed elii matchiw m3ahom -->
+    <div class="matches-container">
+
+      @for (r of shown; track r.user.uid) {
+
+      <div class="match-card">
+
+        <div class="match-top">
+          <div class="profile-info">
+
+            <div class="avatar-wrapper">
+              @if (r.user.photo) {
+              <img [src]="r.user.photo" [alt]="r.user.prenom" />
+              } @else {
+              <ion-icon name="person-circle-outline"></ion-icon>
+              }
+            </div>
+
+            <div class="user-details">
+              <h3>
+                {{ r.user.prenom }} {{ r.user.nom }}
+              </h3>
+            </div>
+
+          </div>
+          <span class="score-badge">{{ r.score }} %</span>
+
+
+        </div>
+
+        <div class="card-divider"></div>
+        <div class="tag-list">
+          <span class="tag">Films : {{ r.parts.films }} %</span>
+          <span class="tag">Genres : {{ r.parts.genres }} %</span>
+          <span class="tag">Acteurs : {{ r.parts.acteurs }} %</span>
+          <span class="tag">Époques : {{ r.parts.epoques }} %</span>
+        </div>
+
+      </div>
+      }
+    </div>
+
+    } @else {
+
+    <!-- ken fama hatta match -->
+    <div class="empty">
+
+      <ion-icon name="people-outline"></ion-icon>
+      <h3>Pas encore de match !</h3>
+
+      <p>
+        Continuez à ajouter des films à vos favoris.
+        Plus vous partagez vos goûts, plus vous avez
+        de chances de trouver des personnes compatibles.
+      </p>
+
+    </div>
+    }
+    }
+  </div>
 </ion-content>
+
+<!-- l barre d'onglets mtaa l navbar -->
+<ion-footer>
+  <app-tab-bar></app-tab-bar>
+</ion-footer>
