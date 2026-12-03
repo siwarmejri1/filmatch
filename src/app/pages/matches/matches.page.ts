@@ -12,6 +12,7 @@ import { AuthService } from '../../services/auth.service';
 import { MovieService } from '../../services/movie.service';
 import { MatchingService, THRESHOLD } from '../../services/matching.service';
 import { UserProfile } from '../../models';
+import {AppHeaderComponent} from '../../components/header.component';
 
 // Page « Mes matchs » : utilisateurs dont les goûts correspondent aux miens
 @Component({
@@ -20,7 +21,7 @@ import { UserProfile } from '../../models';
   styleUrls: ['./matches.page.scss'],
   imports: [
     AsyncPipe, TabBarComponent, IonContent, IonHeader, IonToolbar, IonTitle, IonFooter,
-    IonList, IonItem, IonAvatar, IonLabel, IonBadge, IonIcon, IonText
+    IonList, IonItem, IonAvatar, IonLabel, IonBadge, IonIcon, IonText, AppHeaderComponent,
   ],
 })
 export class MatchesPage {
