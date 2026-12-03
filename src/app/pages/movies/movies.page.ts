@@ -9,6 +9,7 @@ import { TabBarComponent } from '../../components/navbar.component';
 import { AuthService } from '../../services/auth.service';
 import { MovieService } from '../../services/movie.service';
 import { Movie } from '../../models';
+import {AppHeaderComponent} from '../../components/header.component';
 
 // page l catalogue : liste des films, recherche, bouton favori
 @Component({
@@ -17,7 +18,7 @@ import { Movie } from '../../models';
   styleUrls: ['./movies.page.scss'],
   imports: [
     TabBarComponent, IonContent, IonHeader, IonToolbar, IonTitle, IonFooter, IonSearchbar,
-    IonList, IonItem, IonThumbnail, IonLabel, IonButton, IonChip, IonIcon
+    IonList, IonItem, IonThumbnail, IonLabel, IonButton, IonChip, IonIcon,AppHeaderComponent
   ]
 })
 export class MoviesPage implements OnInit {

@@ -12,6 +12,7 @@ import { TabBarComponent } from '../../components/navbar.component';
 import { AuthService } from '../../services/auth.service';
 import { MovieService } from '../../services/movie.service';
 import { Movie } from '../../models';
+import {AppHeaderComponent} from '../../components/header.component';
 
 // Page "Ma playlist" : les films favoris de l'utilisateur
 @Component({
@@ -21,7 +22,7 @@ import { Movie } from '../../models';
   imports: [
     TabBarComponent,
     IonContent, IonHeader, IonToolbar, IonTitle, IonFooter,
-    IonButton, IonIcon
+    IonButton, IonIcon,AppHeaderComponent
   ]
 })
 export class PlaylistPage implements OnInit {
