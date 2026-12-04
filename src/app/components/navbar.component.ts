@@ -14,34 +14,38 @@ import { AuthService } from '../services/auth.service';
   imports: [IonTabBar, IonTabButton, IonIcon, IonLabel],
   template: `
     <ion-tab-bar slot='bottom' [selectedTab]='current'>
-<!-- onglet l aflem -->
-      <ion-tab-button tab='movies' (click)='go("movies")'>
-        <ion-icon name='film-outline'></ion-icon>
-        <ion-label>Films</ion-label>
-      </ion-tab-button>
-<!-- onglet l playlist -->
-      <ion-tab-button tab='playlist' (click)='go("playlist")'>
-        <ion-icon name='heart-outline'></ion-icon>
-        <ion-label>Playlist</ion-label>
-      </ion-tab-button>
-<!-- onglet l matchs -->
-      <ion-tab-button tab='matches' (click)='go("matches")'>
-        <ion-icon name='people-outline'></ion-icon>
-        <ion-label>Matchs</ion-label>
-      </ion-tab-button>
-<!-- onglet l admin ken l user mteena admin -->
       @if (isAdmin) {
-        <ion-tab-button tab='admin' (click)='go("admin")'>
-          <ion-icon name='shield-checkmark-outline'></ion-icon>
+        <!-- Onglet Admin : yrah ken l'admin -->
+        <ion-tab-button tab="admin" (click)="go('admin')">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
           <ion-label>Admin</ion-label>
         </ion-tab-button>
+      } @else {
+        <!-- Onglets yrawhou ken l users  -->
+        <ion-tab-button tab="movies" (click)="go('movies')">
+          <ion-icon name="film-outline"></ion-icon>
+          <ion-label>Films</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button tab="playlist" (click)="go('playlist')">
+          <ion-icon name="heart-outline"></ion-icon>
+          <ion-label>Playlist</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button tab="matches" (click)="go('matches')">
+          <ion-icon name="people-outline"></ion-icon>
+          <ion-label>Matchs</ion-label>
+        </ion-tab-button>
       }
-        <!-- onglet l logout -->
-      <ion-tab-button tab='logout' (click)='logout()'>
-        <ion-icon name='log-out-outline'></ion-icon>
+
+      <!-- Logout lel zouz admin w user -->
+      <ion-tab-button tab="logout" (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
         <ion-label>Sortir</ion-label>
       </ion-tab-button>
-    </ion-tab-bar>`
+
+    </ion-tab-bar>
+  `
 })
 export class TabBarComponent implements OnInit {
   private auth = inject(AuthService);
