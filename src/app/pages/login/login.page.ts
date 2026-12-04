@@ -37,13 +37,25 @@ export class LoginPage {
       return;
     }
     try {
+      // lconnexion mtaa l user mteena 
       await this.auth.login(this.email, this.password);
+      // yrécuperi l profil o yverifi l role mteeou 
+    const profile = await this.auth.currentProfile();
+     // yredirigih selon role mteeou (admin / user)
+    if (profile?.role === 'admin') {
+      this.router.navigateByUrl('/admin');
+    } else {
       this.router.navigateByUrl('/movies');
-    } catch (e: any) {
-      // l erreurs mtaa l firebase(auth/) 
-      this.error = e.code?.startsWith('auth/') ? 'E-mail ou mot de passe incorrect.' : e.message;
-    } finally {
-      this.cdr.markForCheck();   // yaffichi l message d'erreur
     }
+
+  } catch (e: any) {
+    // ngeriou l erreur mtaa l cnx (email/password incorrect) o naffichiha fel page
+    this.error = e.code?.startsWith('auth/')
+      ? 'E-mail ou mot de passe incorrect.'
+      : e.message;
+
+  } finally {
+    this.cdr.markForCheck();
+  }
   }
 }

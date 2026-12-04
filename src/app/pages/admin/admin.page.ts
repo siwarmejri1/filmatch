@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, Subject, catchError, of, switchMap } from 'rxjs';
-import { IonContent, IonHeader, IonToolbar, IonTitle, IonFooter, IonSegment, IonSegmentButton,
+import { IonContent, IonHeader, IonToolbar,  IonFooter, IonSegment, IonSegmentButton,
   IonLabel, IonIcon, IonSearchbar, IonList, IonListHeader, IonItem, IonThumbnail,
   IonAvatar, IonButton, IonBadge, IonToggle, IonText
 } from '@ionic/angular';
@@ -18,7 +18,7 @@ standalone: true,
 templateUrl: './admin.page.html',
 styleUrls: ['./admin.page.scss'],
 imports: [
-    AsyncPipe, TabBarComponent, IonContent, IonHeader, IonToolbar, IonTitle, IonFooter,
+    AsyncPipe, TabBarComponent, IonContent, IonHeader, IonToolbar,  IonFooter,
     IonSegment, IonSegmentButton, IonLabel, IonIcon, IonSearchbar, IonList, IonListHeader,
     IonItem, IonThumbnail, IonAvatar, IonButton, IonBadge, IonToggle, IonText
   ]
