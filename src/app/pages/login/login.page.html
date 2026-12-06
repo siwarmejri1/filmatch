@@ -1,13 +1,40 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]='true'>
   <ion-toolbar>
-    <ion-title>login</ion-title>
+    <ion-title>Connexion</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">login</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]='true'>
+  <div class='brand'>
+    <ion-icon name='film-outline' class='logo'></ion-icon>
+    <h1>FilMatch</h1>
+    <p>Connectez-vous pour retrouver vos films</p>
+  </div>
+
+  <!-- l form mteena  -->
+  <ion-list [inset]='true'>
+    <ion-item>
+      <ion-icon name='mail-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='E-mail' labelPlacement='stacked' type='email' autocomplete='email' placeholder='nom@exemple.com' [(ngModel)]='email'></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-icon name='lock-closed-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Mot de passe' labelPlacement='stacked' type='password' autocomplete='current-password' [(ngModel)]='password' (keyup.enter)='submit()'></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <!-- l message d'erreur -->
+  @if (error) {
+    <ion-text color='danger'>
+      <p class='error'><ion-icon name='alert-circle-outline'></ion-icon> {{ error }}</p>
+    </ion-text>
+  }
+
+  <div class='ion-padding'>
+    <ion-button expand='block' (click)='submit()'>
+      <ion-icon slot='start' name='log-in-outline'></ion-icon>
+      Se connecter
+    </ion-button>
+    <ion-button expand='block' fill='clear' routerLink='/register'>Créer un compte</ion-button>
+  </div>
 </ion-content>

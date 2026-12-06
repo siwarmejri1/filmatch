@@ -1,2 +1,70 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Thème sombre :  champs, clavier w l barres de défilement  */
+  color-scheme: dark;
+
+  /* Rouge  : boutons, logo, liens */
+  --ion-color-primary: #e50914;
+  --ion-color-primary-rgb: 229, 9, 20;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ca0812;
+  --ion-color-primary-tint: #e82222;
+
+  /* Rouge foncé : accents secondaires */
+  --ion-color-secondary: #b81d24;
+  --ion-color-secondary-rgb: 184, 29, 36;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #a21a20;
+  --ion-color-secondary-tint: #bf343a;
+
+  /* Gris : textes secondaires */
+  --ion-color-medium: #b3b3b3;
+  --ion-color-medium-rgb: 179, 179, 179;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #9e9e9e;
+  --ion-color-medium-tint: #bbbbbb;
+
+  /* Fond & texte mtaa3 l'application */
+  --ion-background-color: #141414;
+  --ion-background-color-rgb: 20, 20, 20;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+
+  /* Échelle de gris (du plus sombre au plus clair), yessta3mlouhom  les champs, segments, séparateurs */
+  --ion-color-step-50: #1a1a1a;
+  --ion-color-step-100: #222222;
+  --ion-color-step-150: #2b2b2b;
+  --ion-color-step-200: #333333;
+  --ion-color-step-250: #3b3b3b;
+  --ion-color-step-300: #444444;
+  --ion-color-step-350: #4d4d4d;
+  --ion-color-step-400: #555555;
+  --ion-color-step-450: #5e5e5e;
+  --ion-color-step-500: #666666;
+  --ion-color-step-550: #707070;
+  --ion-color-step-600: #7a7a7a;
+  --ion-color-step-650: #858585;
+  --ion-color-step-700: #909090;
+  --ion-color-step-750: #9b9b9b;
+  --ion-color-step-800: #a6a6a6;
+  --ion-color-step-850: #b3b3b3;
+  --ion-color-step-900: #c4c4c4;
+  --ion-color-step-950: #dcdcdc;
+
+  /* Barre de titre noire */
+  --ion-toolbar-background: #000000;
+  --ion-toolbar-color: #ffffff;
+  --ion-toolbar-border-color: #2b2b2b;
+
+  /* Listes et éléments */
+  --ion-item-background: #1f1f1f;
+  --ion-item-color: #ffffff;
+  --ion-item-border-color: #333333;
+
+  /* Barre d'onglets : noire, onglet actif en blanc */
+  --ion-tab-bar-background: #000000;
+  --ion-tab-bar-color: #808080;
+  --ion-tab-bar-color-selected: #ffffff;
+}

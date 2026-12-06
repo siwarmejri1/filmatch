@@ -1,13 +1,60 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]='true'>
   <ion-toolbar>
-    <ion-title>register</ion-title>
+    <ion-title>Inscription</ion-title>
   </ion-toolbar>
-</ion-header>
+</ion-header>>
+<ion-content [fullscreen]='true' >
+  <div class='brand'>
+    <h1>FilMatch</h1>
+    <p>Trouvez les personnes qui aiment les mêmes films que vous</p>
+  </div>
+    <!-- zone mtaa l photo de profil -->
+  <div class='photo'>
+    <ion-avatar>
+      @if (f.photo) { <img [src]='f.photo' alt='Photo de profil' /> }
+    </ion-avatar>
+    <ion-button fill='clear' (click)='takePhoto()'>
+      <ion-icon slot='start' name='camera-outline'></ion-icon>
+      Prendre une photo
+    </ion-button>
+  </div>  
+<!-- Formulaire : liste groupée iOS -->
+  <!--  champs mtaa l formulaire : [(ngModel)] torbet kol champ bel variable ly fel classe  -->
+  <ion-list [inset]='true'>
+    <ion-item>
+      <ion-icon name='person-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Nom' labelPlacement='stacked' placeholder='Votre nom' [(ngModel)]='f.nom'></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-icon name='person-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Prénom' labelPlacement='stacked' placeholder='Votre prénom' [(ngModel)]='f.prenom'></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-icon name='calendar-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Âge' labelPlacement='stacked' type='number' [(ngModel)]='f.age'></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-icon name='mail-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Email' labelPlacement='stacked' type='email' autocomplete='email' placeholder='nom@exemple.com' [(ngModel)]='f.email'></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-icon name='lock-closed-outline' slot='start' aria-hidden='true'></ion-icon>
+      <ion-input label='Mot de passe' labelPlacement='stacked' type='password' autocomplete='new-password' [(ngModel)]='f.password'></ion-input>
+    </ion-item>
+  </ion-list>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">register</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Message d'erreur -->
+  @if (error) {
+    <ion-text color='danger'>
+      <p class='error'><ion-icon name='alert-circle-outline'></ion-icon> {{ error }}</p>
+    </ion-text>
+  }
+
+  <div class='ion-padding'>
+    <ion-button expand='block' (click)='submit()'>
+      <ion-icon slot='start' name='person-add-outline'></ion-icon>
+      Créer mon compte
+    </ion-button>
+    <ion-button expand='block' fill='clear' routerLink='/login'>J'ai déjà un compte</ion-button>
+  </div>
 </ion-content>
