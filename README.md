@@ -159,7 +159,18 @@ La photo est prise avec le plugin Capacitor Camera, réduite à 400 pixels et co
 - Branche `develop` commune, une branche `feature/...` par fonctionnalité, Pull Requests relues avant fusion.
 - Messages de commit conventionnels : `feat`, `fix`, `docs`, `style`, `chore`.
 - Version finale fusionnée dans `main`.
+## Aperçu
 
+<p>
+<img src="docs/register.png" alt="Inscription" width="250">
+<img src="docs/login.png" alt="Connexion" width="250">
+<img src="docs/catalogue.png" alt="Catalogue" width="250">
+<img src="docs/catalogue2.png" alt="Catalogue" width="250">
+<img src="docs/films.png" alt="Films" width="250">
+<img src="docs/playlist.png" alt="Favoris" width="250">
+<img src="docs/matchs.png" alt="Matchs" width="250">
+<img src="docs/users.png" alt="Utilisateurs" width="250">
+</p>
 
 ## Équipe
 
